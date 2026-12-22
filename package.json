@@ -1,0 +1,12 @@
+{
+  "name": "rustseek-ui",
+  "private": true,
+  "scripts": {
+    "styles": "sass --no-source-map --style=compressed styles/search.scss src/bin/search.css",
+    "test": "node tests/folder.cjs && node tests/modes.cjs"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3",
+    "sass": "2.3.0"
+  }
+}

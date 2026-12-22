@@ -1,0 +1,1 @@
+In Rust, ownership decides who drops a value. Borrowing lets a reader use it without taking ownership.

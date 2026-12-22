@@ -1,0 +1,128 @@
+@use "theme";
+
+// Nine sample points span the same track as the lens. The two halves
+// of the cycle retrace each other, including the highlight on each point.
+$radius: 4;
+$pitch: 18px;
+$travel: $radius * $pitch;
+$period: 3.2s;
+
+.loading {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin: clamp(32px, 7vh, 76px) auto;
+  color: theme.$pine;
+  font-size: 15px;
+  font-weight: 550;
+  text-align: center;
+
+  .scan {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 52px;
+    gap: $pitch - 6px;
+    i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #b6c9c0;
+      &:nth-child(5) {
+        background: theme.$copper;
+      }
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      left: calc(50% - 17px);
+      top: calc(50% - 17px);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid theme.$pine;
+      box-sizing: border-box;
+      box-shadow:
+        inset 0 0 0 3px #ffffff80,
+        0 4px 10px #203e3514;
+    }
+    &::before {
+      content: "";
+      position: absolute;
+      left: calc(50% + 10px);
+      top: calc(50% + 15px);
+      width: 16px;
+      height: 5px;
+      border-radius: 4px;
+      rotate: 45deg;
+      background: theme.$pine;
+    }
+  }
+}
+
+@keyframes scan {
+  0%,
+  100% {
+    translate: -$travel 0;
+  }
+  50% {
+    translate: $travel 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loading {
+    animation: enter 220ms ease-out backwards;
+    .scan {
+      &::before,
+      &::after {
+        animation: scan $period ease-in-out infinite;
+      }
+      i {
+        animation-duration: $period;
+        animation-iteration-count: infinite;
+      }
+      // Mirror the lens easing so the nearest point lights up on each pass.
+      @each $index,
+        $time in (1: 0, 2: 12, 3: 17, 4: 21, 5: 25, 6: 29, 7: 33, 8: 38, 9: 50)
+      {
+        i:nth-child(#{$index}) {
+          animation-name: point-#{$index};
+        }
+        @keyframes point-#{$index} {
+          @if $time > 0 {
+            0%,
+            100% {
+              scale: 1;
+              background: #b6c9c0;
+            }
+          }
+          @each $peak in $time, (100 - $time) {
+            @if $peak >= 6 {
+              #{$peak - 6}% {
+                scale: 1;
+                background: #b6c9c0;
+              }
+            }
+            #{$peak}% {
+              scale: 1.7;
+              background: theme.$copper;
+            }
+            @if $peak <= 94 {
+              #{$peak + 6}% {
+                scale: 1;
+                background: #b6c9c0;
+              }
+            }
+          }
+          @if $time == 0 {
+            50% {
+              scale: 1;
+              background: #b6c9c0;
+            }
+          }
+        }
+      }
+    }
+  }
+}

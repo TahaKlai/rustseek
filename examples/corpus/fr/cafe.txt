@@ -1,0 +1,1 @@
+Au café, Léa étudie Rust. Elle écrit un moteur de recherche pour ses notes.
